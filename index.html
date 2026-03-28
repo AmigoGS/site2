@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaDigital — Produtos Digitais Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c28;
+    --accent: #6c63ff; --accent2: #ff6584; --accent3: #43e97b;
+    --text: #f0f0f8; --muted: #7a7a99; --border: rgba(108,99,255,0.18);
+    --glow: 0 0 40px rgba(108,99,255,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  nav ul a:hover { color: var(--text); }
+  .nav-btn { background: var(--accent); color: #fff; border: none; padding: .55rem 1.4rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity .2s; }
+  .nav-btn:hover { opacity: .85; }
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108,99,255,0.18) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 70%, rgba(255,101,132,0.1) 0%, transparent 60%); }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-badge { display: inline-block; background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.35); color: var(--accent); padding: .35rem 1rem; border-radius: 50px; font-size: .78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; animation: fadeUp .6s ease both; }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.2rem; animation: fadeUp .7s .1s ease both; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { color: var(--muted); font-size: 1.1rem; line-height: 1.7; max-width: 520px; margin: 0 auto 2.5rem; animation: fadeUp .7s .2s ease both; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: .85rem 2rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all .25s; box-shadow: 0 0 30px rgba(108,99,255,0.4); }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: .85rem 2rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 1rem; cursor: pointer; transition: all .25s; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .stats { display: flex; justify-content: center; gap: 3rem; padding: 2.5rem 2rem; flex-wrap: wrap; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: .2rem; }
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: .6rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-5px); box-shadow: var(--glow); border-color: rgba(108,99,255,0.5); }
+  .product-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .product-thumb.purple { background: linear-gradient(135deg, #1a1630, #2d1f5e); }
+  .product-thumb.pink   { background: linear-gradient(135deg, #1e1020, #4a1035); }
+  .product-thumb.green  { background: linear-gradient(135deg, #0f1e18, #0d3d2e); }
+  .product-body { padding: 1.4rem; }
+  .product-tag { display: inline-block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: .2rem .7rem; border-radius: 50px; margin-bottom: .8rem; }
+  .tag-purple { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .tag-pink   { background: rgba(255,101,132,0.15); color: var(--accent2); }
+  .tag-green  { background: rgba(67,233,123,0.15); color: var(--accent3); }
+  .product-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: .5rem; }
+  .product-desc { color: var(--muted); font-size: .88rem; line-height: 1.6; margin-bottom: 1.2rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; }
+  .product-price small { font-size: .7rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .buy-btn { background: var(--accent); color: #fff; border: none; padding: .5rem 1.2rem; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: .85rem; cursor: pointer; transition: opacity .2s; }
+  .buy-btn:hover { opacity: .8; }
+  footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; padding: 2.5rem 2rem; color: var(--muted); font-size: .85rem; }
+  footer a { color: var(--accent); text-decoration: none; }
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 420px; transform: translateY(20px); transition: transform .25s; position: relative; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; margin-bottom: .4rem; }
+  .modal-sub { color: var(--muted); font-size: .88rem; margin-bottom: 1.8rem; }
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; letter-spacing: .5px; text-transform: uppercase; }
+  .field input { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: .75rem 1rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .95rem; outline: none; transition: border-color .2s; }
+  .field input:focus { border-color: var(--accent); }
+  .submit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: .85rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: .5rem; box-shadow: 0 0 25px rgba(108,99,255,0.35); transition: opacity .2s; }
+  .submit-btn:hover { opacity: .85; }
+  .error-msg { background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.3); color: #ff6b6b; padding: .7rem 1rem; border-radius: 8px; font-size: .85rem; margin-bottom: 1rem; display: none; }
+  #admin-panel { display: none; position: fixed; inset: 0; z-index: 300; background: var(--bg); overflow-y: auto; }
+  .admin-topbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .admin-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  .admin-logo span { color: var(--accent); }
+  .admin-user { display: flex; align-items: center; gap: .8rem; font-size: .88rem; color: var(--muted); }
+  .admin-avatar { width: 34px; height: 34px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; color: #fff; }
+  .logout-btn { background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.25); color: #ff6b6b; padding: .4rem .9rem; border-radius: 7px; font-size: .8rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .admin-body { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 61px); }
+  .admin-sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 1.5rem 1rem; }
+  .sidebar-item { display: flex; align-items: center; gap: .8rem; padding: .65rem .8rem; border-radius: 8px; margin-bottom: .2rem; cursor: pointer; font-size: .9rem; color: var(--muted); transition: background .15s, color .15s; }
+  .sidebar-item:hover, .sidebar-item.active { background: rgba(108,99,255,0.12); color: var(--text); }
+  .sidebar-item.active { color: var(--accent); }
+  .admin-main { padding: 2rem; }
+  .admin-greeting { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; margin-bottom: .4rem; }
+  .admin-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.3rem 1.5rem; }
+  .kpi-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .5rem; }
+  .kpi-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+  .kpi-change { font-size: .78rem; margin-top: .3rem; }
+  .up { color: var(--accent3); } .down { color: var(--accent2); }
+  .admin-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .table-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .table-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: .8rem 1.5rem; text-align: left; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+  td { padding: .9rem 1.5rem; font-size: .88rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: .2rem .7rem; border-radius: 50px; font-size: .72rem; font-weight: 600; text-transform: uppercase; }
+  .badge-green { background: rgba(67,233,123,0.12); color: var(--accent3); }
+  .badge-yellow { background: rgba(255,200,60,0.12); color: #ffc83c; }
+  .badge-red { background: rgba(255,80,80,0.12); color: #ff6b6b; }
+  .notice { background: rgba(108,99,255,0.08); border: 1px solid rgba(108,99,255,0.25); border-radius: 10px; padding: .9rem 1.2rem; font-size: .83rem; color: var(--muted); margin-bottom: 1.5rem; display: flex; gap: .6rem; }
+  .notice strong { color: var(--accent); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 680px) { nav ul { display: none; } nav { padding: 1rem 1.5rem; } .admin-body { grid-template-columns: 1fr; } .admin-sidebar { display: none; } .stats { gap: 1.5rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nexa<span>Digital</span></div>
+  <ul>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-btn" onclick="openAdmin()">⚙ Admin</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Produtos Digitais Premium</div>
+    <h1>O futuro digital<br>começa <em>aqui</em></h1>
+    <p class="hero-sub">Templates, cursos e ferramentas exclusivas para escalar seu negócio digital com resultados reais.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos →</button>
+      <button class="btn-ghost">Saiba Mais</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">4.200+</div><div class="stat-label">Clientes</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfação</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Produtos</div></div>
+  <div class="stat"><div class="stat-num">R$2M+</div><div class="stat-label">Em vendas</div></div>
+</div>
+
+<section class="section" id="produtos">
+  <div class="section-label">Catálogo</div>
+  <h2 class="section-title">Produtos em Destaque</h2>
+  <p class="section-sub">Selecione o produto ideal para o seu perfil.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-thumb purple">🚀</div>
+      <div class="product-body">
+        <span class="product-tag tag-purple">Curso</span>
+        <div class="product-name">Marketing Digital 360°</div>
+        <div class="product-desc">Do básico ao avançado: tráfego pago, SEO, copywriting e automações.</div>
+        <div class="product-footer"><div class="product-price">R$297 <small>/único</small></div><button class="buy-btn">Comprar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb pink">🎨</div>
+      <div class="product-body">
+        <span class="product-tag tag-pink">Template Pack</span>
+        <div class="product-name">UI Kit Pro — 200+ Templates</div>
+        <div class="product-desc">Componentes Figma prontos para usar em projetos profissionais.</div>
+        <div class="product-footer"><div class="product-price">R$197 <small>/único</small></div><button class="buy-btn">Comprar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb green">🤖</div>
+      <div class="product-body">
+        <span class="product-tag tag-green">Ferramenta</span>
+        <div class="product-name">AutoFlow — Automações com IA</div>
+        <div class="product-desc">Scripts prontos para automatizar processos com ChatGPT, Make e N8N.</div>
+        <div class="product-footer"><div class="product-price">R$397 <small>/único</small></div><button class="buy-btn">Comprar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <p>© 2025 <strong>NexaDigital</strong> — Todos os direitos reservados · <a href="#">Termos</a> · <a href="#">Privacidade</a></p>
+  <p style="margin-top:.5rem;font-size:.75rem;color:#555;">⚠️ Este site é uma demonstração para fins de teste. Nenhuma transação real é processada.</p>
+</footer>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdmin()">✕</button>
+    <div class="modal-title">Painel Admin</div>
+    <div class="modal-sub">Acesso restrito — insira suas credenciais.</div>
+    <div class="error-msg" id="err-msg">❌ Credenciais inválidas. Tente novamente.</div>
+    <div class="field"><label>Username</label><input type="text" id="f-user" placeholder="admin" autocomplete="off"></div>
+    <div class="field"><label>E-mail</label><input type="email" id="f-email" placeholder="admin@nexadigital.com" autocomplete="off"></div>
+    <div class="field"><label>Senha</label><input type="password" id="f-pass" placeholder="••••••••" autocomplete="off"></div>
+    <div class="field"><label>CPF</label><input type="text" id="f-cpf" placeholder="000.000.000-00" autocomplete="off" maxlength="14" oninput="maskCPF(this)"></div>
+    <button class="submit-btn" onclick="tryLogin()">Entrar no Painel</button>
+  </div>
+</div>
+
+<!-- PAINEL ADMIN -->
+<div id="admin-panel">
+  <div class="admin-topbar">
+    <div class="admin-logo">Nexa<span>Digital</span> <small style="font-size:.7rem;color:var(--muted);font-weight:400;font-family:'DM Sans',sans-serif;">Admin</small></div>
+    <div class="admin-user">
+      <div class="admin-avatar">A</div>
+      <span>admin</span>
+      <button class="logout-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <div class="sidebar-item active">📊 Dashboard</div>
+      <div class="sidebar-item">📦 Produtos</div>
+      <div class="sidebar-item">🛒 Pedidos</div>
+      <div class="sidebar-item">👥 Clientes</div>
+      <div class="sidebar-item">⚙️ Configurações</div>
+      <div class="sidebar-item">🔒 Segurança</div>
+    </div>
+    <div class="admin-main">
+      <div class="notice">ℹ️ <span><strong>Ambiente de Teste</strong> — Nenhum dado real é armazenado.</span></div>
+      <div class="admin-greeting">Bem-vindo, Admin 👋</div>
+      <div class="admin-sub">Resumo do negócio hoje.</div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Receita do mês</div><div class="kpi-value">R$18.420</div><div class="kpi-change up">↑ +12,4%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Novos clientes</div><div class="kpi-value">143</div><div class="kpi-change up">↑ +8,7%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pedidos</div><div class="kpi-value">207</div><div class="kpi-change up">↑ +5,2%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Ticket médio</div><div class="kpi-value">R$89</div><div class="kpi-change down">↓ -2,1%</div></div>
+      </div>
+      <div class="admin-table-wrap">
+        <div class="table-header"><div class="table-title">Últimos Pedidos</div><button class="buy-btn">Ver todos</button></div>
+        <table>
+          <thead><tr><th>#</th><th>Cliente</th><th>Produto</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#4021</td><td>Lucas Ferreira</td><td>Marketing Digital 360°</td><td>R$297</td><td><span class="badge badge-green">Pago</span></td></tr>
+            <tr><td>#4020</td><td>Ana Costa</td><td>UI Kit Pro</td><td>R$197</td><td><span class="badge badge-green">Pago</span></td></tr>
+            <tr><td>#4019</td><td>Pedro Alves</td><td>AutoFlow</td><td>R$397</td><td><span class="badge badge-yellow">Pendente</span></td></tr>
+            <tr><td>#4018</td><td>Julia Santos</td><td>Dashboard Financeiro</td><td>R$97</td><td><span class="badge badge-green">Pago</span></td></tr>
+            <tr><td>#4017</td><td>Rafael Lima</td><td>Copywriting</td><td>R$47</td><td><span class="badge badge-red">Reembolso</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // admin credentials - test environment only
+  var u = "admin";
+  var e = "admin@nexadigital.com";
+  var p = "Nexa@2025!";
+  var c = "123.456.789-09";
+
+  function openAdmin()  { document.getElementById('login-modal').classList.add('open'); }
+  function closeAdmin() { document.getElementById('login-modal').classList.remove('open'); clearForm(); }
+
+  function maskCPF(el) {
+    var v = el.value.replace(/\D/g,'');
+    if (v.length > 9) v = v.replace(/^(\d{3})(\d{3})(\d{3})(\d{2}).*/,'$1.$2.$3-$4');
+    else if (v.length > 6) v = v.replace(/^(\d{3})(\d{3})(\d+)/,'$1.$2.$3');
+    else if (v.length > 3) v = v.replace(/^(\d{3})(\d+)/,'$1.$2');
+    el.value = v;
+  }
+
+  function clearForm() {
+    ['f-user','f-email','f-pass','f-cpf'].forEach(function(id){ document.getElementById(id).value=''; });
+    document.getElementById('err-msg').style.display='none';
+  }
+
+  function tryLogin() {
+    var fu = document.getElementById('f-user').value.trim();
+    var fe = document.getElementById('f-email').value.trim();
+    var fp = document.getElementById('f-pass').value;
+    var fc = document.getElementById('f-cpf').value.trim();
+    if (fu===u && fe===e && fp===p && fc===c) {
+      document.getElementById('err-msg').style.display='none';
+      closeAdmin();
+      document.getElementById('admin-panel').style.display='block';
+      document.body.style.overflow='hidden';
+    } else {
+      document.getElementById('err-msg').style.display='block';
+      document.getElementById('f-pass').value='';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('admin-panel').style.display='none';
+    document.body.style.overflow='';
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key==='Enter' && document.getElementById('login-modal').classList.contains('open')) tryLogin();
+  });
+</script>
+</body>
+</html>
